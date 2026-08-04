@@ -1,32 +1,37 @@
 const dns = require("node:dns");
-dns.setDefaultResultOrder("ipv4first");
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
-
-const express = require('express');
+const express = require("express");
 const dotenv = require("dotenv");
-const { MongoClient, ServerApiVersion } = require('mongodb');
-const cors = require('cors');
+const { MongoClient, ServerApiVersion } = require("mongodb");
+const cors = require("cors");
 const helmet = require("helmet");
 const { toNodeHandler } = require("better-auth/node");
 
 dotenv.config();
 
+dns.setDefaultResultOrder("ipv4first");
+dns.setServers([
+  process.env.PRIMARY_DNS || "8.8.8.8",
+  process.env.SECONDARY_DNS || "8.8.4.4",
+]);
+
 const { auth } = require("./lib/auth");
 
 const app = express();
 const port = process.env.PORT || 8080;
+const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+const dbName = process.env.DB_NAME || "drivefleet";
 
 app.use(helmet());
 
-// CORS Configured for Better-Auth & Frontend Credentials
-app.use(cors({
-  origin: "http://localhost:3000",
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization", "Cookie"]
-}));
+app.use(
+  cors({
+    origin: clientUrl,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "Cookie"],
+  }),
+);
 
-// Better-Auth Express Route Handler
 app.use("/api/auth", toNodeHandler(auth));
 
 app.use(express.json());
@@ -38,17 +43,29 @@ const client = new MongoClient(uri, {
     version: ServerApiVersion.v1,
     strict: true,
     deprecationErrors: true,
-  }
+  },
 });
 
 async function run() {
   try {
     await client.connect();
-    const db = client.db('drivefleet');
-    
-    await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
 
+    const db = client.db(dbName);
+
+    app.get("/api/brands", async (req, res) => {
+      try {
+        const brandCollection = db.collection("brands");
+        const brands = await brandCollection.find({}).toArray();
+        res.send({ success: true, data: brands });
+      } catch (err) {
+        res.status(500).send({ success: false, message: err.message });
+      }
+    });
+
+    await client.db("admin").command({ ping: 1 });
+    console.log(
+      `Pinged deployment. Successfully connected to MongoDB Database: "${dbName}"`,
+    );
   } catch (error) {
     console.error("MongoDB Connection Error:", error);
   }
@@ -56,8 +73,8 @@ async function run() {
 
 run().catch(console.dir);
 
-app.get('/', (req, res) => {
-  res.send('DriveFleet Server is Running...');
+app.get("/", (req, res) => {
+  res.send("DriveFleet Server is Running...");
 });
 
 app.listen(port, () => {
