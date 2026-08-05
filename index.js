@@ -29,11 +29,10 @@ app.use(
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "Cookie"],
-  }),
+  })
 );
 
 app.use("/api/auth", toNodeHandler(auth));
-
 app.use(express.json());
 
 const uri = process.env.MONGODB_URI;
@@ -51,10 +50,11 @@ async function run() {
     await client.connect();
 
     const db = client.db(dbName);
+    const vehiclesCollection = db.collection("vehicles");
+    const brandCollection = db.collection("brands");
 
     app.get("/api/brands", async (req, res) => {
       try {
-        const brandCollection = db.collection("brands");
         const brands = await brandCollection.find({}).toArray();
         res.send({ success: true, data: brands });
       } catch (err) {
@@ -62,9 +62,30 @@ async function run() {
       }
     });
 
+    app.post("/api/vehicles", async (req, res) => {
+      try {
+        const vehicleData = req.body;
+        
+        vehicleData.createdAt = new Date();
+
+        const result = await vehiclesCollection.insertOne(vehicleData);
+        
+        res.status(201).send({
+          success: true,
+          message: "Vehicle added successfully!",
+          data: result,
+        });
+      } catch (err) {
+        res.status(500).send({
+          success: false,
+          message: err.message,
+        });
+      }
+    });
+
     await client.db("admin").command({ ping: 1 });
     console.log(
-      `Pinged deployment. Successfully connected to MongoDB Database: "${dbName}"`,
+      `Pinged deployment. Successfully connected to MongoDB Database: "${dbName}"`
     );
   } catch (error) {
     console.error("MongoDB Connection Error:", error);
