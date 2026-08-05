@@ -1,7 +1,7 @@
 const dns = require("node:dns");
 const express = require("express");
 const dotenv = require("dotenv");
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const helmet = require("helmet");
 const { toNodeHandler } = require("better-auth/node");
@@ -21,8 +21,14 @@ const port = process.env.PORT || 8080;
 const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
 const dbName = process.env.DB_NAME || "drivefleet";
 
-app.use(helmet());
+// 1. Helmet configuration (Allow Cross-Origin requests)
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
 
+// 2. CORS Policy
 app.use(
   cors({
     origin: clientUrl,
@@ -32,8 +38,11 @@ app.use(
   })
 );
 
-app.use("/api/auth", toNodeHandler(auth));
+// 3. Body Parser (Important to place before auth and routes)
 app.use(express.json());
+
+// 4. Better Auth Middleware
+app.use("/api/auth", toNodeHandler(auth));
 
 const uri = process.env.MONGODB_URI;
 
@@ -62,14 +71,22 @@ async function run() {
       }
     });
 
+    app.get("/api/vehicles", async (req, res) => {
+      try {
+        const vehicles = await vehiclesCollection.find({}).toArray();
+        res.send({ success: true, data: vehicles });
+      } catch (err) {
+        res.status(500).send({ success: false, message: err.message });
+      }
+    });
+
     app.post("/api/vehicles", async (req, res) => {
       try {
         const vehicleData = req.body;
-        
         vehicleData.createdAt = new Date();
 
         const result = await vehiclesCollection.insertOne(vehicleData);
-        
+
         res.status(201).send({
           success: true,
           message: "Vehicle added successfully!",
@@ -80,6 +97,22 @@ async function run() {
           success: false,
           message: err.message,
         });
+      }
+    });
+
+    app.delete("/api/vehicles/:id", async (req, res) => {
+      try {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+        const result = await vehiclesCollection.deleteOne(query);
+
+        if (result.deletedCount === 1) {
+          res.send({ success: true, message: "Vehicle deleted successfully!" });
+        } else {
+          res.status(404).send({ success: false, message: "Vehicle not found!" });
+        }
+      } catch (err) {
+        res.status(500).send({ success: false, message: err.message });
       }
     });
 
