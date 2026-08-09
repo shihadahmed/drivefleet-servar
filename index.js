@@ -5,6 +5,7 @@ const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const helmet = require("helmet");
 const { toNodeHandler } = require("better-auth/node");
+const requireAuth = require("./lib/verifyToken");
 
 dotenv.config();
 
@@ -136,7 +137,8 @@ async function run() {
       }
     });
 
-    app.post("/api/vehicles", async (req, res) => {
+    // Protected Route: Add Vehicle
+    app.post("/api/vehicles", requireAuth, async (req, res) => {
       try {
         const vehicleData = req.body;
         vehicleData.createdAt = new Date();
@@ -156,7 +158,8 @@ async function run() {
       }
     });
 
-    app.put("/api/vehicles/:id", async (req, res) => {
+    // Protected Route: Update Vehicle
+    app.put("/api/vehicles/:id", requireAuth, async (req, res) => {
       try {
         const id = req.params.id;
         const updatedData = req.body;
@@ -178,7 +181,8 @@ async function run() {
       }
     });
 
-    app.delete("/api/vehicles/:id", async (req, res) => {
+    // Protected Route: Delete Vehicle
+    app.delete("/api/vehicles/:id", requireAuth, async (req, res) => {
       try {
         const id = req.params.id;
         const query = { _id: new ObjectId(id) };
@@ -266,7 +270,8 @@ async function run() {
       }
     });
 
-    app.post("/api/bookings", async (req, res) => {
+    // Protected Route: Create Booking
+    app.post("/api/bookings", requireAuth, async (req, res) => {
       try {
         const bookingData = req.body;
 
@@ -292,7 +297,8 @@ async function run() {
       }
     });
 
-    app.delete("/api/bookings/:id", async (req, res) => {
+    // Protected Route: Delete Booking
+    app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
       try {
         const id = req.params.id;
 
