@@ -37,7 +37,7 @@ app.use(
 
 app.use(express.json());
 
-app.all("/api/auth/*", async (req, res, next) => {
+app.all("/api/auth/*splat", async (req, res, next) => {
   try {
     const { toNodeHandler } = await import("better-auth/node");
     return toNodeHandler(auth)(req, res, next);
@@ -372,6 +372,12 @@ app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
   } catch (err) {
     res.status(500).send({ success: false, message: err.message });
   }
+});
+
+const port = process.env.PORT || 8080;
+
+app.listen(port, () => {
+  console.log(`DriveFleet Server is running on http://localhost:${port}`);
 });
 
 module.exports = app;
