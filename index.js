@@ -376,8 +376,10 @@ app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
 
 const port = process.env.PORT || 8080;
 
-app.listen(port, () => {
-  console.log(`DriveFleet Server is running on http://localhost:${port}`);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`DriveFleet Server is running on http://localhost:${port}`);
+  });
+}
 
 module.exports = app;
