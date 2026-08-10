@@ -37,7 +37,7 @@ app.use(
 
 app.use(express.json());
 
-app.use("/api/auth", async (req, res, next) => {
+app.all("/api/auth/*", async (req, res, next) => {
   try {
     const { toNodeHandler } = await import("better-auth/node");
     return toNodeHandler(auth)(req, res, next);
@@ -342,6 +342,10 @@ app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
     const db = await getDb();
     const bookingsCollection = db.collection("bookings");
     const id = req.params.id;
+
+    if (!ObjectId.isValid(id), requireAuth) { // Safe check
+      // ...
+    }
 
     if (!ObjectId.isValid(id)) {
       return res.status(400).send({
