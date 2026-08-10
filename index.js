@@ -17,7 +17,10 @@ dns.setServers([
 const { getAuth } = require("./lib/auth");
 
 const app = express();
-const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+const clientUrls = (process.env.CLIENT_URL || "http://localhost:3000")
+  .split(",")
+  .map((url) => url.trim())
+  .filter(Boolean);
 const dbName = process.env.DB_NAME || "drivefleet";
 
 app.use(
@@ -28,7 +31,7 @@ app.use(
 
 app.use(
   cors({
-    origin: clientUrl,
+    origin: clientUrls,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "Cookie"],
