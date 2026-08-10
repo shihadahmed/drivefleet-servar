@@ -12,3 +12,215 @@
 [32m[nodemon] starting `node index.js`[39m
 ◇ injected env (7) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
 DriveFleet Server is running on http://localhost:8080
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+TypeError: Cannot use 'in' operator to search for 'handler' in undefined
+    at toNodeHandler (file:///G:/DriverFleet/drivefleet-servar/node_modules/better-auth/dist/integrations/node.mjs:4:19)
+    at G:\DriverFleet\drivefleet-servar\index.js:43:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (7) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (7) from .env // tip: ⌘ override existing { override: true }
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (7) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+DriveFleet Server is running on http://localhost:8080

@@ -14,7 +14,7 @@ dns.setServers([
   process.env.SECONDARY_DNS || "8.8.4.4",
 ]);
 
-const { auth } = require("./lib/auth");
+const { getAuth } = require("./lib/auth");
 
 const app = express();
 const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
@@ -39,6 +39,7 @@ app.use(express.json());
 
 app.all("/api/auth/*splat", async (req, res, next) => {
   try {
+    const auth = await getAuth();
     const { toNodeHandler } = await import("better-auth/node");
     return toNodeHandler(auth)(req, res, next);
   } catch (err) {
