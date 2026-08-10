@@ -4,7 +4,6 @@ const dotenv = require("dotenv");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const helmet = require("helmet");
-const { toNodeHandler } = require("better-auth/node");
 const requireAuth = require("./lib/verifyToken");
 
 dotenv.config();
@@ -38,7 +37,14 @@ app.use(
 
 app.use(express.json());
 
-app.use("/api/auth", toNodeHandler(auth));
+app.use("/api/auth", async (req, res, next) => {
+  try {
+    const { toNodeHandler } = await import("better-auth/node");
+    return toNodeHandler(auth)(req, res, next);
+  } catch (err) {
+    return next(err);
+  }
+});
 
 const uri = process.env.MONGODB_URI;
 
