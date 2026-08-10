@@ -40,7 +40,7 @@ app.use(
 
 app.use(express.json());
 
-app.all("/api/auth/*", async (req, res, next) => {
+app.use("/api/auth", async (req, res, next) => {
   try {
     const auth = await getAuth();
     const { toNodeHandler } = await import("better-auth/node");
