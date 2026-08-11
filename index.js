@@ -4,6 +4,7 @@ const dotenv = require("dotenv");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
 const helmet = require("helmet");
+const compression = require("compression");
 const requireAuth = require("./lib/verifyToken");
 
 dotenv.config();
@@ -37,6 +38,8 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization", "Cookie"],
   })
 );
+
+app.use(compression());
 
 app.use(express.json());
 
@@ -95,7 +98,10 @@ app.get("/api/brands", async (req, res) => {
   try {
     const db = await getDb();
     const brandCollection = db.collection("brands");
-    const brands = await brandCollection.find({}).toArray();
+    const brands = await brandCollection
+      .find({}, { projection: { name: 1, brand: 1, logo: 1, imageUrl: 1 } })
+      .toArray();
+    res.set("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=86400");
     res.send({ success: true, data: brands });
   } catch (err) {
     res.status(500).send({ success: false, message: err.message });
@@ -106,27 +112,43 @@ app.get("/api/vehicles", async (req, res) => {
   try {
     const db = await getDb();
     const vehiclesCollection = db.collection("vehicles");
-    const email = req.query.email;
-    let query = {};
-
-    if (email) {
-      query = {
-        $or: [{ userEmail: email }, { email: email }, { "user.email": email }],
-      };
-    }
-
-    const vehicles = await vehiclesCollection.find(query).toArray();
+    const vehicles = await vehiclesCollection
+      .find(
+        {},
+        {
+          projection: {
+            brand: 1,
+            modelName: 1,
+            name: 1,
+            carType: 1,
+            category: 1,
+            imageUrl: 1,
+            rentPrice: 1,
+            pricePerDay: 1,
+            transmission: 1,
+            fuelSystem: 1,
+            fuelType: 1,
+            year: 1,
+            seatCapacity: 1,
+            seats: 1,
+            location: 1,
+            status: 1,
+          },
+        }
+      )
+      .toArray();
+    res.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
     res.send({ success: true, data: vehicles });
   } catch (err) {
     res.status(500).send({ success: false, message: err.message });
   }
 });
 
-app.get("/api/my-cars", async (req, res) => {
+app.get("/api/my-cars", requireAuth, async (req, res) => {
   try {
     const db = await getDb();
     const vehiclesCollection = db.collection("vehicles");
-    const email = req.query.email;
+    const email = req.user?.email;
     let query = {};
 
     if (email) {
@@ -198,6 +220,37 @@ app.put("/api/vehicles/:id", requireAuth, async (req, res) => {
     const db = await getDb();
     const vehiclesCollection = db.collection("vehicles");
     const id = req.params.id;
+
+    if (!ObjectId.isValid(id)) {
+      return res.status(400).send({
+        success: false,
+        message: "Invalid vehicle ID format",
+      });
+    }
+
+    const existing = await vehiclesCollection.findOne({
+      _id: new ObjectId(id),
+    });
+
+    if (!existing) {
+      return res.status(404).send({
+        success: false,
+        message: "Vehicle not found!",
+      });
+    }
+
+    const ownerEmail = existing.userEmail || existing.email || existing.user?.email;
+    if (
+      !ownerEmail ||
+      !req.user?.email ||
+      ownerEmail.toLowerCase() !== req.user.email.toLowerCase()
+    ) {
+      return res.status(403).send({
+        success: false,
+        message: "You don't have permission to update this vehicle!",
+      });
+    }
+
     const updatedData = req.body;
     delete updatedData._id;
 
@@ -222,6 +275,37 @@ app.delete("/api/vehicles/:id", requireAuth, async (req, res) => {
     const db = await getDb();
     const vehiclesCollection = db.collection("vehicles");
     const id = req.params.id;
+
+    if (!ObjectId.isValid(id)) {
+      return res.status(400).send({
+        success: false,
+        message: "Invalid vehicle ID format",
+      });
+    }
+
+    const existing = await vehiclesCollection.findOne({
+      _id: new ObjectId(id),
+    });
+
+    if (!existing) {
+      return res.status(404).send({
+        success: false,
+        message: "Vehicle not found!",
+      });
+    }
+
+    const ownerEmail = existing.userEmail || existing.email || existing.user?.email;
+    if (
+      !ownerEmail ||
+      !req.user?.email ||
+      ownerEmail.toLowerCase() !== req.user.email.toLowerCase()
+    ) {
+      return res.status(403).send({
+        success: false,
+        message: "You don't have permission to delete this vehicle!",
+      });
+    }
+
     const query = { _id: new ObjectId(id) };
     const result = await vehiclesCollection.deleteOne(query);
 
@@ -235,11 +319,11 @@ app.delete("/api/vehicles/:id", requireAuth, async (req, res) => {
   }
 });
 
-app.get("/api/bookings", async (req, res) => {
+app.get("/api/bookings", requireAuth, async (req, res) => {
   try {
     const db = await getDb();
     const bookingsCollection = db.collection("bookings");
-    const email = req.query.email;
+    const email = req.user?.email;
     let query = {};
 
     if (email) {
@@ -259,11 +343,11 @@ app.get("/api/bookings", async (req, res) => {
   }
 });
 
-app.get("/api/my-bookings", async (req, res) => {
+app.get("/api/my-bookings", requireAuth, async (req, res) => {
   try {
     const db = await getDb();
     const bookingsCollection = db.collection("bookings");
-    const email = req.query.email;
+    const email = req.user?.email;
     let query = {};
 
     if (email) {
@@ -283,7 +367,7 @@ app.get("/api/my-bookings", async (req, res) => {
   }
 });
 
-app.get("/api/bookings/:id", async (req, res) => {
+app.get("/api/bookings/:id", requireAuth, async (req, res) => {
   try {
     const db = await getDb();
     const bookingsCollection = db.collection("bookings");
@@ -307,6 +391,18 @@ app.get("/api/bookings/:id", async (req, res) => {
       });
     }
 
+    const ownerEmail = booking.userEmail || booking.email || booking.user?.email;
+    if (
+      !ownerEmail ||
+      !req.user?.email ||
+      ownerEmail.toLowerCase() !== req.user.email.toLowerCase()
+    ) {
+      return res.status(403).send({
+        success: false,
+        message: "You don't have permission to view this booking!",
+      });
+    }
+
     res.send({ success: true, data: booking });
   } catch (err) {
     res.status(500).send({ success: false, message: err.message });
@@ -317,19 +413,90 @@ app.post("/api/bookings", requireAuth, async (req, res) => {
   try {
     const db = await getDb();
     const bookingsCollection = db.collection("bookings");
+    const vehiclesCollection = db.collection("vehicles");
     const bookingData = req.body;
 
-    if (!bookingData.userEmail) {
-      return res.status(400).send({
+    const userEmail = req.user?.email;
+    const vehicleId = bookingData.vehicleId;
+
+    if (!userEmail) {
+      return res.status(401).send({
         success: false,
-        message: "User email is required for creating a booking!",
+        message: "Unauthorized! Please log in first.",
       });
     }
 
+    if (!vehicleId) {
+      return res.status(400).send({
+        success: false,
+        message: "Vehicle ID is required for creating a booking!",
+      });
+    }
+
+    let vehicleQuery;
+    if (ObjectId.isValid(vehicleId)) {
+      vehicleQuery = { _id: new ObjectId(vehicleId) };
+    } else {
+      vehicleQuery = { $or: [{ id: vehicleId }, { vehicleId }] };
+    }
+
+    const vehicle = await vehiclesCollection.findOne(vehicleQuery);
+
+    if (!vehicle) {
+      return res.status(404).send({
+        success: false,
+        message: "Vehicle not found!",
+      });
+    }
+
+    const vehicleStatus = (vehicle.status || "").toLowerCase();
+    const isAvailable =
+      vehicleStatus === "available immediately" || vehicleStatus === "available";
+
+    if (!isAvailable) {
+      return res.status(409).send({
+        success: false,
+        message: "This vehicle is not available for booking right now.",
+      });
+    }
+
+    const pickUpDate = bookingData.pickUpDate;
+    const dropOffDate = bookingData.dropOffDate;
+
+    if (!pickUpDate || !dropOffDate) {
+      return res.status(400).send({
+        success: false,
+        message: "Pick-up and drop-off dates are required for booking!",
+      });
+    }
+
+    const conflict = await bookingsCollection.findOne({
+      vehicleId,
+      status: { $in: ["CONFIRMED", "PENDING"] },
+      pickUpDate: { $lte: dropOffDate },
+      dropOffDate: { $gte: pickUpDate },
+    });
+
+    if (conflict) {
+      return res.status(409).send({
+        success: false,
+        message: "This vehicle is already booked during your selected dates!",
+      });
+    }
+
+    bookingData.userEmail = userEmail;
+    bookingData.vehicleId = vehicleId;
     bookingData.createdAt = new Date();
     bookingData.status = bookingData.status || "CONFIRMED";
 
     const result = await bookingsCollection.insertOne(bookingData);
+
+    if (vehicle._id && ObjectId.isValid(vehicle._id)) {
+      await vehiclesCollection.updateOne(
+        { _id: new ObjectId(vehicle._id) },
+        { $set: { status: "Booked" } }
+      );
+    }
 
     res.status(201).send({
       success: true,
@@ -345,6 +512,7 @@ app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
   try {
     const db = await getDb();
     const bookingsCollection = db.collection("bookings");
+    const vehiclesCollection = db.collection("vehicles");
     const id = req.params.id;
 
     if (!ObjectId.isValid(id)) {
@@ -354,11 +522,57 @@ app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
       });
     }
 
+    const booking = await bookingsCollection.findOne({
+      _id: new ObjectId(id),
+    });
+
+    if (!booking) {
+      return res.status(404).send({
+        success: false,
+        message: "Booking not found!",
+      });
+    }
+
+    const ownerEmail = booking.userEmail || booking.email || booking.user?.email;
+    if (
+      !ownerEmail ||
+      !req.user?.email ||
+      ownerEmail.toLowerCase() !== req.user.email.toLowerCase()
+    ) {
+      return res.status(403).send({
+        success: false,
+        message: "You can't cancel someone else's booking!",
+      });
+    }
+
     const result = await bookingsCollection.deleteOne({
       _id: new ObjectId(id),
     });
 
     if (result.deletedCount === 1) {
+      const vehicleId = booking.vehicleId;
+      if (vehicleId) {
+        const activeBooking = await bookingsCollection.findOne({
+          vehicleId,
+          status: { $in: ["CONFIRMED", "PENDING"] },
+          _id: { $ne: new ObjectId(id) },
+        });
+
+        if (!activeBooking) {
+          if (ObjectId.isValid(vehicleId)) {
+            await vehiclesCollection.updateOne(
+              { _id: new ObjectId(vehicleId) },
+              { $set: { status: "Available Immediately" } }
+            );
+          } else {
+            await vehiclesCollection.updateOne(
+              { $or: [{ id: vehicleId }, { vehicleId }] },
+              { $set: { status: "Available Immediately" } }
+            );
+          }
+        }
+      }
+
       res.send({
         success: true,
         message: "Booking cancelled successfully!",

@@ -317,3 +317,33 @@ Node.js v24.14.0
 [32m[nodemon] starting `node index.js`[39m
 ◇ injected env (8) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
 DriveFleet Server is running on http://localhost:8080
+2026-08-10T09:55:07.282Z WARN [Better Auth]: User not found
+2026-08-10T09:55:11.990Z WARN [Better Auth]: User not found
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌘ suppress logs { quiet: true }
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌘ override existing { override: true }
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌘ override existing { override: true }
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+DriveFleet Server is running on http://localhost:8080
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node index.js`[39m
+◇ injected env (8) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+DriveFleet Server is running on http://localhost:8080
