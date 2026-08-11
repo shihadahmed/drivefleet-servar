@@ -588,6 +588,47 @@ app.delete("/api/bookings/:id", requireAuth, async (req, res) => {
   }
 });
 
+app.post("/api/contact", async (req, res) => {
+  try {
+    const db = await getDb();
+    const contactsCollection = db.collection("contacts");
+    const { name, email, subject, message } = req.body || {};
+
+    if (!name || !email || !subject || !message) {
+      return res.status(400).send({
+        success: false,
+        message: "All fields (name, email, subject, message) are required!",
+      });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(String(email))) {
+      return res.status(400).send({
+        success: false,
+        message: "Please provide a valid email address!",
+      });
+    }
+
+    const result = await contactsCollection.insertOne({
+      name: String(name),
+      email: String(email),
+      subject: String(subject),
+      message: String(message),
+      status: "NEW",
+      createdAt: new Date(),
+    });
+
+    res.set("Cache-Control", "no-store");
+    res.status(201).send({
+      success: true,
+      message: "Message sent successfully!",
+      data: { id: result.insertedId },
+    });
+  } catch (err) {
+    res.status(500).send({ success: false, message: err.message });
+  }
+});
+
 const port = process.env.PORT || 8080;
 
 if (require.main === module) {
